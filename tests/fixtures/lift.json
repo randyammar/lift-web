@@ -1,0 +1,55 @@
+{
+  "modules": {
+    "modules": [
+      { "guid": "0985e84d-cc3f-4e07-b9b5-8b9906f218a0", "name": "GIS", "displayName": "GIS", "isDefault": true, "isEnabled": true, "displayOrder": 1 },
+      { "guid": "31c37e9b-4a50-49a5-a4de-cdedf676fb29", "name": "Lift Overview", "displayName": "Lift Overview", "isDefault": true, "isEnabled": true, "displayOrder": 2 },
+      { "guid": "a0a98d61-0791-4dc7-8f44-37a6734ae8d0", "name": "ESP Monitoring", "displayName": "ESP Monitoring", "isDefault": false, "isEnabled": true, "displayOrder": 3 },
+      { "guid": "93b5bec8-b1ad-424a-8f5b-1589c2b787ca", "name": "ESP Optimization", "displayName": "ESP Optimization", "isDefault": false, "isEnabled": true, "displayOrder": 4 }
+    ],
+    "isAdministrator": false,
+    "permissions": {
+      "System.ViewDiagnosticsIcon": false,
+      "System.ViewTagHistoryIcon": true,
+      "System.ViewUnitsConfiguratorIcon": true,
+      "System.ViewAlarmsIcon": true,
+      "System.ViewPlotCollectionsIcon": true,
+      "System.ViewTrendIcon": true,
+      "System.ViewDynagraphIcons": true
+    }
+  },
+  "grantedRoles": ["31c37e9b-4a50-49a5-a4de-cdedf676fb29.LiftOverview.ViewMainDashboard"],
+  "mappings": {
+    "31c37e9b-4a50-49a5-a4de-cdedf676fb29": [
+      { "variableName": "Loaded Dashboard Option", "displayName": null, "tagName": null, "tagAllowed": false, "defaultValue": "1", "category": null, "description": null, "displaySortOrder": 0 },
+      { "variableName": "Hide Rates Calculation 1", "displayName": null, "tagName": null, "tagAllowed": false, "defaultValue": "0", "category": null, "description": null, "displaySortOrder": 0 }
+    ]
+  },
+  "controls": {
+    "Enso.Sole.Lift.Overview.UI.OverlayView.WellNameEsp": {
+      "kind": "EnsoLabelConfiguration", "category": "System", "id": 1, "name": "", "tags": [{ "tagName": "WELL-A.WellName" }],
+      "showValue": true, "showUnit": false, "showQuality": true, "valueFormat": "0.00", "fontSize": 12, "fontWeight": "Normal", "fontStyle": "Normal",
+      "foreground": "#FFF5F5F5", "background": "#00FFFFFF", "borderBrush": "#00FFFFFF", "borderThickness": 0, "alternateTagAssets": null, "alternateTag": null
+    },
+    "Enso.Sole.Lift.Overview.UI.OverlayView.CurrentMotorFrequencyEsp": {
+      "kind": "EnsoLabelConfiguration", "category": "System", "id": 2, "name": "", "tags": [{ "tagName": "WELL-A.MotorFrequency" }],
+      "showValue": true, "showUnit": false, "showQuality": true, "valueFormat": "0.0", "fontSize": 12, "fontWeight": "Normal", "fontStyle": "Normal",
+      "foreground": "#FFF5F5F5", "background": "#00FFFFFF", "borderBrush": "#00FFFFFF", "borderThickness": 0, "alternateTagAssets": null, "alternateTag": null
+    }
+  },
+  "tagValues": {
+    "WELL-A.WellName": { "t": "WELL-A.WellName", "v": "WELL-A", "d": "WELL-A", "q": 192, "ts": "2026-10-09T10:00:00Z", "k": null },
+    "WELL-A.MotorFrequency": { "t": "WELL-A.MotorFrequency", "v": 52.34, "d": "52.34", "q": 192, "ts": "2026-10-09T10:00:00Z", "k": null },
+    "WELL-B.WellName": { "t": "WELL-B.WellName", "v": "WELL-B", "d": "WELL-B", "q": 192, "ts": "2026-10-09T10:00:00Z", "k": null },
+    "WELL-B.MotorFrequency": { "t": "WELL-B.MotorFrequency", "v": 48.1, "d": "48.10", "q": 100, "ts": "2026-10-09T10:00:00Z", "k": null }
+  },
+  "tagDescriptions": {
+    "WELL-A.MotorFrequency": { "key": "WELL-A.MotorFrequency", "displayKey": "Motor Frequency", "description": "", "dataType": "Double", "dimension": 0, "ioType": "Input", "format": "", "unit": "Hz", "unitType": "Frequency", "min": 0, "max": 70, "requiresWriteAuthentication": false, "historianKey": "" },
+    "WELL-B.MotorFrequency": { "key": "WELL-B.MotorFrequency", "displayKey": "Motor Frequency", "description": "", "dataType": "Double", "dimension": 0, "ioType": "Input", "format": "", "unit": "Hz", "unitType": "Frequency", "min": 0, "max": 70, "requiresWriteAuthentication": false, "historianKey": "" }
+  },
+  "assets": [
+    { "id": 11, "guid": "g-11", "name": "WELL-A", "displayName": "Well A", "assetTypeId": 7, "assetType": "ESP Well", "locationId": 1, "description": "" },
+    { "id": 12, "guid": "g-12", "name": "WELL-B", "displayName": "Well B", "assetTypeId": 7, "assetType": "ESP Well", "locationId": 2, "description": "" },
+    { "id": 13, "guid": "g-13", "name": "SRP-1", "displayName": "SRP-1", "assetTypeId": 5, "assetType": "SRP Well", "locationId": 3, "description": "" }
+  ],
+  "gis": { "properties": { "Provider": "OpenStreetMap", "InitialZoomLevel": "8", "InitialCenter": "23.5,57.5" }, "layerCollections": [] }
+}

@@ -1,0 +1,113 @@
+/*
+ * Design-system base styles. Import once, before the @tailwind directives:
+ *   @import "<path>/design-system/styles/base.css";
+ * Colours come only from tokens.css.
+ */
+@import "./tokens.css";
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 13px;
+  }
+  input,
+  select,
+  textarea {
+    color-scheme: inherit;
+  }
+}
+
+@layer components {
+  /* A section floating over a map / media: translucent card + blur. */
+  .ds-panel {
+    @apply rounded-xl border border-border/70 bg-overlay text-foreground shadow-lg backdrop-blur-md;
+  }
+  /* Section title row inside a panel. */
+  .ds-section-title {
+    @apply border-b border-border px-3 py-2 text-[13px] font-semibold tracking-tight text-foreground;
+  }
+  /* Label / value cell in dense readouts. */
+  .ds-label {
+    padding: 4px 6px;
+    line-height: 1.25;
+  }
+  /* Bare icon button for dense toolbars and grid cells. */
+  .ds-icon-button {
+    @apply inline-flex items-center justify-center rounded-md text-muted-foreground transition-colors;
+    cursor: pointer;
+  }
+  .ds-icon-button:hover {
+    @apply bg-accent text-accent-foreground;
+  }
+  .ds-icon-button:focus-visible {
+    @apply outline-none ring-2 ring-ring;
+  }
+  .ds-icon-button:disabled {
+    @apply pointer-events-none opacity-40;
+  }
+  /* Native form controls with the kit's look (for markup that can't use <Input>). */
+  .ds-input {
+    @apply h-8 rounded-md border border-input bg-background px-2 text-[13px] text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
+
+/* Thin accent scrollbars. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--primary) / 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--primary) / 0.7);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary) / 0.35) transparent;
+}
+
+/* Light/dark switch (theme/theme.tsx): cross-fade between the old and new page snapshots. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* FlashOnChange (components/display.tsx): fade in 0.2 s, hold, fade out over 1 s — WPF's value-changed storyboard. */
+@keyframes ds-value-flash {
+  0% { background-color: transparent; }
+  15% { background-color: hsl(var(--value-flash)); }
+  23% { background-color: hsl(var(--value-flash)); }
+  100% { background-color: transparent; }
+}
+.ds-value-flash {
+  animation: ds-value-flash 1.3s linear;
+}
+
+/* "Label Weight: Bold" preference (theme/scale.tsx). */
+[data-bold-boost] .font-semibold {
+  font-weight: 700;
+}
+[data-bold-boost] .font-bold {
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

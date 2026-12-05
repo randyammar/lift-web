@@ -1,0 +1,113 @@
+{
+  "_comment": "Test fixture for the Lift Reports module (P7) — mocked gateway answers only, never shipped.",
+  "reports": {
+    "lift": [
+      { "key": "AnalyticsReport", "name": "Analytics Report" },
+      { "key": "OptimizationReport", "name": "Optimization Report" }
+    ],
+    "vfm": [
+      { "key": "SettingsAccuracyReport", "name": "VFM - Settings Accuracy Report" },
+      { "key": "OutputAccuracyReport", "name": "VFM - Output Accuracy Report" },
+      { "key": "ConsolidatedAccuracyReport", "name": "VFM - Consolidated Accuracy Report" }
+    ]
+  },
+  "wells": {
+    "areas": [
+      { "name": "REGION-1", "displayName": "Region 1", "wells": [] },
+      {
+        "name": "FIELD-1",
+        "displayName": "Field 1",
+        "wells": [
+          { "name": "WELL-A", "displayName": "Well A" },
+          { "name": "WELL-B", "displayName": "Well B" }
+        ]
+      }
+    ],
+    "wells": [
+      { "name": "WELL-A", "displayName": "Well A" },
+      { "name": "WELL-B", "displayName": "Well B" }
+    ]
+  },
+  "optimization": {
+    "WELL-A": {
+      "increaseProduction": true,
+      "reducedProduction": false,
+      "adjustRates": false,
+      "increaseEfficiencyRunlife": true,
+      "increaseProductionOverEfficiency": false,
+      "staticPressure": 2450.4,
+      "maximumOilRate": 1820.2,
+      "calculatedWellFlowPressure": 1310.6,
+      "chokeOptimizedPwf": 1105.1,
+      "vfdOptimizedPwf": 980.9,
+      "currentTotalLiquidRate": 1500.4,
+      "chokeOptimizedTotalLiquidRate": 1620.2,
+      "vfdOptimizedTotalLiquidRate": 1750.8,
+      "motorFrequency": 52.345,
+      "optimizedFrequency": 57.8,
+      "intakePressure": 640.2,
+      "chokeOptimizedPip": 560.6,
+      "vfdOptimizedPip": 480.1,
+      "calculatedDischargePressure": 3120,
+      "chokeOptimizedDischargePressure": 3050,
+      "vfdOptimizedDischargePressure": 3300,
+      "pumpLift": 5400,
+      "chokeOptimizedPumpLift": 5600,
+      "vfdOptimizedPumpLift": 5900,
+      "averageLiquidsThroughPump": 1490,
+      "chokeOptimizedTotalLiquidRateIntoPump": 1610,
+      "vfdOptimizedTotalLiquidRateIntoPump": 1740,
+      "calculatedMotorPower": 210,
+      "chokeOptimizedBhp": 220,
+      "vfdOptimizedBhp": 245,
+      "gasRate": 320000,
+      "chokeOptimizedGasRate": 340000,
+      "vfdOptimizedGasRate": 360000,
+      "gasLiquidRatio": 213.33,
+      "gvfAtIntake": 0.12345,
+      "chokeOptimizedGVFAtIntake": 0.1101,
+      "vfdOptimizedGVFAtIntake": 0.0987,
+      "motorTemperature": 245.678,
+      "chokeOptimizedMotorTemperature": 240.1,
+      "vfdOptimizedMotorTemperature": 250.25,
+      "currentFluidsVelocityAroundMotor": 1.234,
+      "chokeOptimizedFluidsVelocityAroundMotor": 1.31,
+      "vfdOptimizedFluidsVelocityAroundMotor": 1.45,
+      "currentBarrelsPerHorsepower": 7.4,
+      "chokeOptimizedBarrelsPerHorsepower": 7.6,
+      "vfdOptimizedBarrelsPerHorsepower": 7.9,
+      "optimizePumpForMaxProduction": 1,
+      "chokeOptimizedProductionOpportunity": 120,
+      "vfdOptimizedProductionOpportunity": 250,
+      "enableChokeOptimization": 1,
+      "viewChokeSection": true,
+      "isChokeEnabled": true,
+      "hasVfdOpportunity": true,
+      "hasChokeOpportunity": true,
+      "showActionPlan": true,
+      "latestWellTestDate": "9/28/2026 6:30:00 AM"
+    },
+    "WELL-B": {
+      "increaseProduction": false,
+      "adjustRates": true,
+      "increaseProductionOverEfficiency": true,
+      "staticPressure": 2100,
+      "maximumOilRate": 900,
+      "calculatedWellFlowPressure": 1200,
+      "currentTotalLiquidRate": 800,
+      "vfdOptimizedTotalLiquidRate": 820,
+      "motorFrequency": 50,
+      "optimizedFrequency": 50,
+      "optimizePumpForMaxProduction": 0,
+      "chokeOptimizedProductionOpportunity": 0,
+      "vfdOptimizedProductionOpportunity": 0,
+      "enableChokeOptimization": 0,
+      "viewChokeSection": false,
+      "isChokeEnabled": false,
+      "hasVfdOpportunity": false,
+      "hasChokeOpportunity": false,
+      "showActionPlan": false,
+      "latestWellTestDate": "1/1/0001 12:00:00 AM"
+    }
+  }
+}

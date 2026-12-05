@@ -1,0 +1,875 @@
+{
+  "modules": {
+    "modules": [
+      {
+        "guid": "0985e84d-cc3f-4e07-b9b5-8b9906f218a0",
+        "name": "GIS",
+        "displayName": "GIS",
+        "isDefault": true,
+        "isEnabled": true,
+        "displayOrder": 1
+      },
+      {
+        "guid": "31c37e9b-4a50-49a5-a4de-cdedf676fb29",
+        "name": "Lift Overview",
+        "displayName": "Lift Overview",
+        "isDefault": true,
+        "isEnabled": true,
+        "displayOrder": 2
+      },
+      {
+        "guid": "a0a98d61-0791-4dc7-8f44-37a6734ae8d0",
+        "name": "ESP Monitoring",
+        "displayName": "ESP Monitoring",
+        "isDefault": false,
+        "isEnabled": true,
+        "displayOrder": 3
+      },
+      {
+        "guid": "93b5bec8-b1ad-424a-8f5b-1589c2b787ca",
+        "name": "ESP Optimization",
+        "displayName": "ESP Optimization",
+        "isDefault": false,
+        "isEnabled": true,
+        "displayOrder": 4
+      },
+      {
+        "guid": "3744d2d4-9fb0-46e4-835c-fd4541dac220",
+        "name": "SRP Monitoring",
+        "displayName": "SRP Monitoring",
+        "isDefault": false,
+        "isEnabled": true,
+        "displayOrder": 5
+      },
+      {
+        "guid": "a6389749-48f9-447c-b6ca-a53a91bf3ebd",
+        "name": "Well Test",
+        "displayName": "Well Test",
+        "isDefault": false,
+        "isEnabled": true,
+        "displayOrder": 6
+      },
+      {
+        "guid": "9a95deb5-9ccd-4367-8e4b-e87d760646d8",
+        "name": "Lift Reports",
+        "displayName": "Lift Reports",
+        "isDefault": false,
+        "isEnabled": true,
+        "displayOrder": 7
+      },
+      {
+        "guid": "6263f7e2-ce38-41fd-b1fe-f01ae4a7b3f3",
+        "name": "Documents",
+        "displayName": "Documents",
+        "isDefault": false,
+        "isEnabled": true,
+        "displayOrder": 8
+      },
+      {
+        "guid": "a1b203b1-c87b-49ef-a263-60a48be21e64",
+        "name": "Valiant Dashboard",
+        "displayName": "Valiant Dashboard",
+        "isDefault": false,
+        "isEnabled": true,
+        "displayOrder": 9
+      }
+    ],
+    "isAdministrator": false,
+    "permissions": {
+      "System.ViewDiagnosticsIcon": true,
+      "System.ViewTagHistoryIcon": true,
+      "System.ViewUnitsConfiguratorIcon": true,
+      "System.ViewAlarmsIcon": true,
+      "System.ViewPlotCollectionsIcon": true,
+      "System.ViewTrendIcon": true,
+      "System.ViewDynagraphIcons": true
+    }
+  },
+  "grantedRoles": [],
+  "mappings": {
+    "31c37e9b-4a50-49a5-a4de-cdedf676fb29": [
+      {
+        "variableName": "Loaded Dashboard Option",
+        "tagName": null,
+        "tagAllowed": false,
+        "defaultValue": "1"
+      },
+      {
+        "variableName": "Hide Rates Calculation 1",
+        "tagName": null,
+        "tagAllowed": false,
+        "defaultValue": "0"
+      },
+      {
+        "variableName": "Total Field Wells Up Count",
+        "tagName": "FIELD-1.WellsUp",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Total Field Wells Down Count",
+        "tagName": "FIELD-1.WellsDown",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Total Field Oil Rate",
+        "tagName": "FIELD-1.OilRate",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Total Field Water Rate",
+        "tagName": "FIELD-1.WaterRate",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Total Liquid Rate",
+        "tagName": "FIELD-1.LiquidRate",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Total Field Gas Rate",
+        "tagName": "FIELD-1.GasRate",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Total Field Oil Production Opportunity",
+        "tagName": "FIELD-1.Opportunity",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Optimum Field Oil Production Rate",
+        "tagName": "FIELD-1.OptimumOil",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Optimum Oil Production Rate",
+        "tagName": "FIELD-1.OptimumOilRate",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Field Oil Production Choke Optimized Opportunity",
+        "tagName": "FIELD-1.ChokeOpportunity",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Choke Optimized Optimum Field Production Rate",
+        "tagName": "FIELD-1.ChokeOptimumRate",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "OilPricePerBarrelinDollars",
+        "tagName": null,
+        "tagAllowed": false,
+        "defaultValue": "70"
+      },
+      {
+        "variableName": "FieldWellCountsWithLowDataIntegrity",
+        "tagName": "FIELD-1.DiLowCount",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FieldWellsWithLowDataIntegrity",
+        "tagName": "FIELD-1.DiLowWells",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FieldWellCountsWithMediumDataIntegrity",
+        "tagName": "FIELD-1.DiMediumCount",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FieldWellsWithMediumDataIntegrity",
+        "tagName": "FIELD-1.DiMediumWells",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FieldWellCountsWithHighDataIntegrity",
+        "tagName": "FIELD-1.DiHighCount",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FieldWellsWithHighDataIntegrity",
+        "tagName": "FIELD-1.DiHighWells",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FieldWellCountWithZeroPredictedRunlife",
+        "tagName": "FIELD-1.RlpZeroCount",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FieldWellsWithZeroPredictedRunlife",
+        "tagName": "FIELD-1.RlpZeroWells",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FieldWellCountWithLowPredictedRunlife",
+        "tagName": "FIELD-1.RlpLowCount",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FieldWellsWithLowPredictedRunlife",
+        "tagName": "FIELD-1.RlpLowWells",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FieldWellCountWithHighPredictedRunlife",
+        "tagName": "FIELD-1.RlpHighCount",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FieldWellsWithHighPredictedRunlife",
+        "tagName": "FIELD-1.RlpHighWells",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FPI Alarm Count By Region",
+        "tagName": "REGION-1.FpiAlarmsByMonth",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FPI Total Alarm Count By Region",
+        "tagName": "REGION-1.FpiTotalCount",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Total Well Down Events Count By Region",
+        "tagName": "REGION-1.WellDownCount",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Total Well No Comm Events Count By Region",
+        "tagName": "REGION-1.NoCommCount",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FPI Alarm Count By Field",
+        "tagName": "FIELD-1.FpiAlarmsByMonth",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "FPI Total Alarm Count By Field",
+        "tagName": "FIELD-1.FpiTotalCount",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Total Well Down Events Count By Field",
+        "tagName": "FIELD-1.WellDownCount",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "Total Well No Comm Events Count By Field",
+        "tagName": "FIELD-1.NoCommCount",
+        "tagAllowed": true,
+        "defaultValue": null
+      },
+      {
+        "variableName": "DoesPumpHaveVFD",
+        "tagName": "WELL-A.HasVfd",
+        "tagAllowed": true,
+        "defaultValue": "VFD"
+      },
+      {
+        "variableName": "Alarm",
+        "tagName": "WELL-A.Status",
+        "tagAllowed": true,
+        "defaultValue": "Well Status"
+      },
+      {
+        "variableName": "FailureProbabilityIndex",
+        "tagName": "WELL-A.Fpi",
+        "tagAllowed": true,
+        "defaultValue": "FPI"
+      },
+      {
+        "variableName": "Data Integrity",
+        "tagName": "WELL-A.DataIntegrity",
+        "tagAllowed": true,
+        "defaultValue": "Data Integrity"
+      },
+      {
+        "variableName": "PredictedRunlife",
+        "tagName": "WELL-A.PredictedRunlifeDays",
+        "tagAllowed": true,
+        "defaultValue": "Predicted Runlife"
+      },
+      {
+        "variableName": "Producing Method",
+        "tagName": "WELL-A.ProducingMethod",
+        "tagAllowed": true,
+        "defaultValue": "Producing Method"
+      },
+      {
+        "variableName": "Well Station",
+        "tagName": "WELL-A.Station",
+        "tagAllowed": true,
+        "defaultValue": "Station"
+      },
+      {
+        "variableName": "Oil Rate",
+        "tagName": "WELL-A.OilRate",
+        "tagAllowed": true,
+        "defaultValue": "Oil Rate"
+      },
+      {
+        "variableName": "Water Rate",
+        "tagName": "WELL-A.WaterRate",
+        "tagAllowed": true,
+        "defaultValue": "Water Rate"
+      },
+      {
+        "variableName": "Gas Rate",
+        "tagName": "WELL-A.GasRate",
+        "tagAllowed": true,
+        "defaultValue": "Gas Rate"
+      },
+      {
+        "variableName": "Oil Production Opportunity",
+        "tagName": "WELL-A.OilOpportunity",
+        "tagAllowed": true,
+        "defaultValue": "VFD Opportunity"
+      },
+      {
+        "variableName": "Choke Optimized Opportunity",
+        "tagName": "WELL-A.ChokeOilOpportunity",
+        "tagAllowed": true,
+        "defaultValue": "Choke Opportunity"
+      },
+      {
+        "variableName": "Additional Columns",
+        "tagName": null,
+        "tagAllowed": false,
+        "defaultValue": "WELL-A.MotorFrequency;Frequency,WELL-A.IntakePressure;PIP,WELL-A.WellUserRemarks;Remarks"
+      },
+      {
+        "variableName": "Operator Columns",
+        "tagName": null,
+        "tagAllowed": false,
+        "defaultValue": "OP-1.TotalOperatorWellsCount;Wells,OP-1.TotalOperatorOilRate;Oil"
+      },
+      {
+        "variableName": "RealTimeViewColumnTags",
+        "tagName": null,
+        "tagAllowed": false,
+        "defaultValue": "WELL-A.MotorFrequency;WELL-A.IntakePressure"
+      },
+      {
+        "variableName": "Well Gathering Center",
+        "tagName": "WELL-A.Station",
+        "tagAllowed": true,
+        "defaultValue": "Gathering Center"
+      },
+      {
+        "variableName": "Shift Duration In Hours",
+        "tagName": null,
+        "tagAllowed": false,
+        "defaultValue": "8"
+      },
+      {
+        "variableName": "First Shift Start Time",
+        "tagName": null,
+        "tagAllowed": false,
+        "defaultValue": "0600"
+      },
+      {
+        "variableName": "NumberOfShiftsToDisplay",
+        "tagName": null,
+        "tagAllowed": false,
+        "defaultValue": "3"
+      },
+      {
+        "variableName": "PredictedRunlifeConfidence",
+        "tagName": "WELL-A.RunlifeConfidence",
+        "tagAllowed": true,
+        "defaultValue": "Confidence"
+      },
+      {
+        "variableName": "PumpStartDate",
+        "tagName": "WELL-A.PumpStartDate",
+        "tagAllowed": true,
+        "defaultValue": "Pump Start Date"
+      },
+      {
+        "variableName": "VFD Optimized Additional Water",
+        "tagName": "WELL-A.VfdAdditionalWater",
+        "tagAllowed": true,
+        "defaultValue": "VFD Water"
+      },
+      {
+        "variableName": "Choke Optimized Additional Water",
+        "tagName": "WELL-A.ChokeAdditionalWater",
+        "tagAllowed": true,
+        "defaultValue": "Choke Water"
+      },
+      {
+        "variableName": "OptimizePumpForMaxProduction",
+        "tagName": "WELL-A.OptimizePumpForMaxProduction",
+        "tagAllowed": true,
+        "defaultValue": ""
+      },
+      {
+        "variableName": "Calculated Oil Rate",
+        "tagName": "WELL-A.CalculatedOilRate",
+        "tagAllowed": true,
+        "defaultValue": ""
+      },
+      {
+        "variableName": "Calculated Water Rate",
+        "tagName": "WELL-A.CalculatedWaterRate",
+        "tagAllowed": true,
+        "defaultValue": ""
+      },
+      {
+        "variableName": "SRP Optimized Production Opportunity",
+        "tagName": "SRP-1.StrokeOilOpportunity",
+        "tagAllowed": true,
+        "defaultValue": ""
+      },
+      {
+        "variableName": "SRP Optimized Additional Water",
+        "tagName": "SRP-1.StrokeWaterOpportunity",
+        "tagAllowed": true,
+        "defaultValue": ""
+      }
+    ],
+    "a1b203b1-c87b-49ef-a263-60a48be21e64": [
+      {
+        "variableName": "User Tags",
+        "tagName": null,
+        "tagAllowed": false,
+        "defaultValue": "WELL-A.MotorFrequency;Frequency,WELL-A.IntakePressure;PIP",
+        "displaySortOrder": 1
+      }
+    ]
+  },
+  "controls": {},
+  "assets": [
+    {
+      "id": 1,
+      "guid": "r1",
+      "name": "REGION-1",
+      "displayName": "North Region",
+      "assetTypeId": 18,
+      "assetType": "Region",
+      "locationId": 0,
+      "description": ""
+    },
+    {
+      "id": 2,
+      "guid": "f1",
+      "name": "FIELD-1",
+      "displayName": "Field Alpha",
+      "assetTypeId": 13,
+      "assetType": "Field",
+      "locationId": 0,
+      "description": ""
+    },
+    {
+      "id": 11,
+      "guid": "w11",
+      "name": "WELL-A",
+      "displayName": "Well A",
+      "assetTypeId": 7,
+      "assetType": "ESP Well",
+      "locationId": 1,
+      "description": ""
+    },
+    {
+      "id": 12,
+      "guid": "w12",
+      "name": "WELL-B",
+      "displayName": "Well B",
+      "assetTypeId": 7,
+      "assetType": "ESP Well",
+      "locationId": 2,
+      "description": ""
+    },
+    {
+      "id": 13,
+      "guid": "w13",
+      "name": "SRP-1",
+      "displayName": "SRP 1",
+      "assetTypeId": 5,
+      "assetType": "SRP Well",
+      "locationId": 3,
+      "description": ""
+    },
+    {
+      "id": 20,
+      "guid": "op1",
+      "name": "OP-1",
+      "displayName": "Operator One",
+      "assetTypeId": 105,
+      "assetType": "Operator",
+      "locationId": 0,
+      "description": ""
+    }
+  ],
+  "relationships": [
+    {
+      "id": 1,
+      "parentAssetId": 1,
+      "childAssetId": 2,
+      "parentRelationshipId": 0
+    },
+    {
+      "id": 2,
+      "parentAssetId": 2,
+      "childAssetId": 11,
+      "parentRelationshipId": 1
+    },
+    {
+      "id": 3,
+      "parentAssetId": 2,
+      "childAssetId": 12,
+      "parentRelationshipId": 1
+    },
+    {
+      "id": 4,
+      "parentAssetId": 2,
+      "childAssetId": 13,
+      "parentRelationshipId": 1
+    },
+    {
+      "id": 10,
+      "parentAssetId": 1,
+      "childAssetId": 20,
+      "parentRelationshipId": 1
+    },
+    {
+      "id": 11,
+      "parentAssetId": 20,
+      "childAssetId": 11,
+      "parentRelationshipId": 1
+    },
+    {
+      "id": 12,
+      "parentAssetId": 20,
+      "childAssetId": 12,
+      "parentRelationshipId": 1
+    }
+  ],
+  "children": [
+    {
+      "id": 21,
+      "name": "PUMP-A",
+      "displayName": "PUMP-A",
+      "assetTypeId": 8
+    },
+    {
+      "id": 22,
+      "name": "MOTOR-A",
+      "displayName": "MOTOR-A",
+      "assetTypeId": 9
+    },
+    {
+      "id": 23,
+      "name": "PROT-A",
+      "displayName": "PROT-A",
+      "assetTypeId": 10
+    },
+    {
+      "id": 24,
+      "name": "CABLE-A",
+      "displayName": "CABLE-A",
+      "assetTypeId": 11
+    }
+  ],
+  "gis": {
+    "properties": {
+      "Provider": "OpenStreetMap",
+      "InitialZoomLevel": "9",
+      "InitialCenter": "23.6, 57.9",
+      "MaxZoomLevel": "16",
+      "NumberOfLevelsToZoomOutOnDefaultView": "1"
+    },
+    "layerCollections": [
+      {
+        "id": 1,
+        "name": "Wells",
+        "displayName": "Wells",
+        "displayOrder": 1,
+        "isInitiallyVisible": true,
+        "layers": [
+          {
+            "id": 10,
+            "name": "ESP",
+            "displayName": "ESP",
+            "displayOrder": 1,
+            "isInitiallyVisible": true,
+            "zoomRangeMin": 0,
+            "zoomRangeMax": 0,
+            "isDynamic": false,
+            "isSelectable": true,
+            "markers": [
+              {
+                "id": 100,
+                "markerGuid": "m100",
+                "name": "WELL-A",
+                "displayName": "Well A",
+                "markerType": "EspWellMarker",
+                "asset": {
+                  "id": 11,
+                  "guid": "w11",
+                  "name": "WELL-A",
+                  "displayName": "Well A",
+                  "assetTypeId": 7
+                },
+                "coordinates": [
+                  [
+                    23.62,
+                    57.85
+                  ]
+                ],
+                "properties": {
+                  "ProductionAlarm": {
+                    "tag": "WELL-A.Status",
+                    "value": null
+                  },
+                  "CurrentProduction": {
+                    "tag": "WELL-A.OilRate",
+                    "value": null
+                  }
+                },
+                "actions": [
+                  {
+                    "guid": "a1",
+                    "trigger": "MouseHover",
+                    "triggerGuid": "t1",
+                    "actionGuid": "x1",
+                    "action": "ShowWellInfo",
+                    "arguments": null
+                  }
+                ]
+              },
+              {
+                "id": 101,
+                "markerGuid": "m101",
+                "name": "WELL-B",
+                "displayName": "Well B",
+                "markerType": "EspWellMarker",
+                "asset": {
+                  "id": 12,
+                  "guid": "w12",
+                  "name": "WELL-B",
+                  "displayName": "Well B",
+                  "assetTypeId": 7
+                },
+                "coordinates": [
+                  [
+                    23.55,
+                    58.0
+                  ]
+                ],
+                "properties": {
+                  "ProductionAlarm": {
+                    "tag": "WELL-B.Status",
+                    "value": null
+                  }
+                },
+                "actions": []
+              },
+              {
+                "id": 102,
+                "markerGuid": "m102",
+                "name": "SRP-1",
+                "displayName": "SRP 1",
+                "markerType": "SrpWellMarker",
+                "asset": {
+                  "id": 13,
+                  "guid": "w13",
+                  "name": "SRP-1",
+                  "displayName": "SRP 1",
+                  "assetTypeId": 5
+                },
+                "coordinates": [
+                  [
+                    23.7,
+                    57.95
+                  ]
+                ],
+                "properties": {},
+                "actions": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "assetTypeProperties": [
+    {
+      "name": "MotorCurrent",
+      "assetTypeId": 7,
+      "dataType": "Double",
+      "dimension": 0,
+      "unit": "A",
+      "displayOrder": 1
+    },
+    {
+      "name": "MotorTemperature",
+      "assetTypeId": 7,
+      "dataType": "Double",
+      "dimension": 0,
+      "unit": "degF",
+      "displayOrder": 2
+    },
+    {
+      "name": "StrokesPerMinute",
+      "assetTypeId": 5,
+      "dataType": "Double",
+      "dimension": 0,
+      "unit": "spm",
+      "displayOrder": 3
+    },
+    {
+      "name": "MotorFrequency",
+      "assetTypeId": 7,
+      "dataType": "Double",
+      "dimension": 0,
+      "unit": "Hz",
+      "displayOrder": 4
+    }
+  ],
+  "alarmSeverities": [
+    {
+      "level": 0,
+      "name": "Normal",
+      "alarmColor": "Default",
+      "textColor": "Black",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "level": 1,
+      "name": "Information",
+      "alarmColor": "Blue",
+      "textColor": "Black",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "level": 2,
+      "name": "Urgent",
+      "alarmColor": "Yellow",
+      "textColor": "Black",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "level": 3,
+      "name": "Critical",
+      "alarmColor": "Orange",
+      "textColor": "Black",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "level": 4,
+      "name": "Very Critical",
+      "alarmColor": "Red",
+      "textColor": "White",
+      "description": "",
+      "isEnabled": true
+    }
+  ],
+  "triggeredAlarms": [
+    {
+      "alarmGuid": "6f1c1f0e-0000-4000-8000-000000000001",
+      "detectorGuid": "d0000000-0000-4000-8000-000000000001",
+      "detectorName": "High Motor Temp",
+      "alarmMessage": "Motor temperature high",
+      "alarmDisplayMessage": "WELL-A motor temperature above 280 degF",
+      "currentState": "Triggered",
+      "triggerTimeStamp": "2026-10-09T09:15:00",
+      "returnedToNormalTimeStamp": null,
+      "severity": 4,
+      "isAcknowledged": false,
+      "tagName": "WELL-A.MotorTemperature",
+      "wellName": "WELL-A"
+    },
+    {
+      "alarmGuid": "6f1c1f0e-0000-4000-8000-000000000002",
+      "detectorGuid": "d0000000-0000-4000-8000-000000000002",
+      "detectorName": "Low Intake Pressure",
+      "alarmMessage": "PIP low",
+      "alarmDisplayMessage": "WELL-B intake pressure below 150 psi",
+      "currentState": "Triggered",
+      "triggerTimeStamp": "2026-10-09T08:40:00",
+      "returnedToNormalTimeStamp": null,
+      "severity": 3,
+      "isAcknowledged": false,
+      "tagName": "WELL-B.IntakePressure",
+      "wellName": "WELL-B"
+    },
+    {
+      "alarmGuid": "6f1c1f0e-0000-4000-8000-000000000003",
+      "detectorGuid": "d0000000-0000-4000-8000-000000000003",
+      "detectorName": "SPM Deviation",
+      "alarmMessage": "SPM deviation",
+      "alarmDisplayMessage": "SRP-1 strokes per minute deviation",
+      "currentState": "Returned To Normal",
+      "triggerTimeStamp": "2026-10-09T07:05:00",
+      "returnedToNormalTimeStamp": "2026-10-09T07:30:00",
+      "severity": 2,
+      "isAcknowledged": true,
+      "tagName": "SRP-1.StrokesPerMinute",
+      "wellName": "SRP-1"
+    }
+  ],
+  "statusMessages": {
+    "found": true,
+    "title": "WELL-A Monitoring calculation (2026-10-09 10:00)",
+    "inputValues": [
+      {
+        "name": "Intake Pressure",
+        "value": "812.5 psi",
+        "isValid": true
+      },
+      {
+        "name": "Motor Current",
+        "value": "",
+        "isValid": false
+      }
+    ],
+    "outputValues": [
+      {
+        "name": "Pump Efficiency",
+        "value": "61 %",
+        "isValid": true
+      }
+    ],
+    "otherMessages": [
+      "Motor current missing; efficiency estimated from frequency."
+    ]
+  }
+}

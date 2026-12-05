@@ -1,0 +1,92 @@
+/* Landing-page texture and motion utilities. Colours come only from tokens.css. */
+
+.bg-noise {
+  position: relative;
+}
+.bg-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, hsl(var(--pattern) / var(--pattern-opacity)) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--pattern) / var(--pattern-opacity)) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(hsl(var(--pattern) / calc(var(--pattern-opacity) * 1.5)) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(4%, -6%) scale(1.08);
+  }
+  66% {
+    transform: translate(-3%, 4%) scale(0.96);
+  }
+}
+.animate-aurora {
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+.animate-aurora-slow {
+  animation: aurora-drift 26s ease-in-out infinite reverse;
+}
+
+/* Mouse-follow spotlight for cards — set --mx/--my from a pointer move handler. */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--primary) / 0.15), transparent 45%);
+  pointer-events: none;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Headline gradient: accent → brand mid → brand-2 (cyan). Follows the accent colour and theme. */
+.text-gradient-brand {
+  background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--brand-mid)) 45%, hsl(var(--brand-2)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Product-shot shine: a soft highlight sweeping across a frame (Apple-style hardware sheen). */
+@keyframes landing-sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+.landing-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.07), transparent);
+  animation: landing-sheen 7s ease-in-out infinite;
+}

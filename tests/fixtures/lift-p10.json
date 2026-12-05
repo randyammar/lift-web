@@ -1,0 +1,311 @@
+{
+  "_comment": "Test fixture for the LIFT admin tools (P10) \u2014 mocked gateway answers only, never shipped.",
+  "status": {
+    "user": "testuser",
+    "connectionType": "Streaming",
+    "passwordChangeAllowed": true,
+    "cpu": {
+      "tag": "Audience.CPUUsage",
+      "value": 12.5,
+      "displayValue": "12.50",
+      "unit": "%",
+      "timeStamp": "2026-10-10T10:00:00Z"
+    },
+    "memory": {
+      "tag": "Audience.MemoryUsage",
+      "value": 412.3,
+      "displayValue": "412.30",
+      "unit": "MB",
+      "timeStamp": "2026-10-10T10:00:00Z"
+    },
+    "directors": [
+      {
+        "id": 1,
+        "name": "Nybl Application Director",
+        "isActive": true,
+        "statusMessage": "Connection to Nybl Application Director is available",
+        "statusTimeStamp": "2026-10-10T09:59:00Z",
+        "lastException": null,
+        "lastExceptionTimeStamp": null
+      },
+      {
+        "id": 35,
+        "name": "Nybl Beacon Director",
+        "isActive": false,
+        "statusMessage": null,
+        "statusTimeStamp": null,
+        "lastException": "Unable to connect to the remote server",
+        "lastExceptionTimeStamp": "2026-10-10T09:58:00Z"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "seq": 1,
+      "timeStamp": "2026-10-10T09:00:00Z",
+      "level": "INFO",
+      "loggerName": "Enso.Audience.AudienceA",
+      "renderedMessage": "Authenticated to Application Director [successfully].",
+      "threadName": "4",
+      "exception": null
+    },
+    {
+      "seq": 2,
+      "timeStamp": "2026-10-10T09:01:00Z",
+      "level": "WARN",
+      "loggerName": "Enso.Audience.DirectorPollingThread",
+      "renderedMessage": "Unable to connect to Director [35:Nybl Beacon Director::0].",
+      "threadName": "9",
+      "exception": null
+    }
+  ],
+  "datacenter": [
+    {
+      "key": "WELL-A.MotorFrequency",
+      "displayKey": "Motor Frequency",
+      "value": 52.3,
+      "displayValue": "52.30",
+      "timeStamp": "2026-10-10T10:00:00Z",
+      "quality": "Good",
+      "unitType": "Frequency",
+      "unit": "Hz",
+      "description": "Motor frequency",
+      "maxValue": 70,
+      "ioType": "Read",
+      "visibility": "Public",
+      "source": "Maestro",
+      "directorId": 50,
+      "isInternalToAudience": false,
+      "alarms": 2,
+      "canLoadStatusMessage": false
+    },
+    {
+      "key": "WELL-A.RatesCalculation4StatusMessage",
+      "displayKey": "Rates Calculation 4 Status",
+      "value": "OK",
+      "displayValue": "OK",
+      "timeStamp": "2026-10-10T09:55:00Z",
+      "quality": "Good",
+      "unitType": null,
+      "unit": null,
+      "description": null,
+      "maxValue": null,
+      "ioType": "Read",
+      "visibility": "Public",
+      "source": "Lift",
+      "directorId": 50,
+      "isInternalToAudience": false,
+      "alarms": 0,
+      "canLoadStatusMessage": true
+    }
+  ],
+  "detectorForm": {
+    "types": [
+      {
+        "id": 1,
+        "name": "High Limit Detector",
+        "upperLimit": true,
+        "lowerLimit": false
+      },
+      {
+        "id": 2,
+        "name": "Range Detector",
+        "upperLimit": true,
+        "lowerLimit": true
+      }
+    ],
+    "severities": [
+      {
+        "level": 1,
+        "name": "Low"
+      },
+      {
+        "level": 4,
+        "name": "Critical"
+      }
+    ],
+    "dataPoints": [
+      "WELL-A.MotorTemperature",
+      "WELL-A.IntakePressure",
+      "WELL-B.MotorTemperature"
+    ],
+    "readOnly": false
+  },
+  "schema": {
+    "EnsoTrendConfiguration": {
+      "kind": "EnsoTrendConfiguration",
+      "properties": [
+        {
+          "name": "title",
+          "displayName": "Title",
+          "category": "Appearance",
+          "description": null,
+          "editor": "string",
+          "values": null
+        },
+        {
+          "name": "showLegend",
+          "displayName": "Show Legend",
+          "category": "Appearance",
+          "description": null,
+          "editor": "bool",
+          "values": null
+        },
+        {
+          "name": "timeSlice",
+          "displayName": "Time Slice",
+          "category": "Data",
+          "description": null,
+          "editor": "enum",
+          "values": [
+            "Default",
+            "OneHour",
+            "SixHours",
+            "TwentyFourHours",
+            "OneWeek"
+          ]
+        },
+        {
+          "name": "tags",
+          "displayName": "Tags",
+          "category": "Data",
+          "description": null,
+          "editor": "tags",
+          "values": null
+        }
+      ]
+    }
+  },
+  "wellDiagnostics": {
+    "wellName": "WELL-A",
+    "displayName": "Well A",
+    "userTags": [
+      "WELL-A.FPIndicator",
+      "WELL-A.GasInterferenceConfidence",
+      "WELL-A.TubingObstructionConfidence",
+      "WELL-A.TubingLeakConfidence",
+      "WELL-A.IntakeObstructionConfidence",
+      "WELL-A.MotorOverheatingConditionIndex",
+      "WELL-A.CableStressConfidence"
+    ],
+    "available": true,
+    "columns": [
+      {
+        "tag": "WELL-A.FPIndicator",
+        "header": "WELL-A\nFPIndicator"
+      },
+      {
+        "tag": "WELL-A.GasInterferenceConfidence",
+        "header": "WELL-A\nGasInterferenceConfidence"
+      },
+      {
+        "tag": "WELL-A.TubingObstructionConfidence",
+        "header": "WELL-A\nTubingObstructionConfidence"
+      },
+      {
+        "tag": "WELL-A.TubingLeakConfidence",
+        "header": "WELL-A\nTubingLeakConfidence"
+      },
+      {
+        "tag": "WELL-A.IntakeObstructionConfidence",
+        "header": "WELL-A\nIntakeObstructionConfidence"
+      },
+      {
+        "tag": "WELL-A.MotorOverheatingConditionIndex",
+        "header": "WELL-A\nMotorOverheatingConditionIndex"
+      },
+      {
+        "tag": "WELL-A.CableStressConfidence",
+        "header": "WELL-A\nCableStressConfidence"
+      }
+    ],
+    "summariseVisible": true,
+    "isAdministrator": true
+  },
+  "detectorSettings": {
+    "detectorGuid": "g1",
+    "typeName": "High Limit",
+    "name": "High Motor Temp",
+    "description": "Motor temperature limit",
+    "severity": 4,
+    "message": "Motor temperature high",
+    "isEnabled": true,
+    "upperLimit": 120,
+    "lowerLimit": 0,
+    "isNotificationRequired": false,
+    "upperLimitVisible": true,
+    "lowerLimitVisible": false,
+    "dataPoints": [
+      {
+        "id": 11,
+        "name": "WELL-A.MotorTemperature"
+      },
+      {
+        "id": 12,
+        "name": "WELL-B.MotorTemperature"
+      }
+    ],
+    "available": [
+      "WELL-A.IntakePressure",
+      "WELL-A.MotorTemperature",
+      "WELL-B.IntakePressure",
+      "WELL-B.MotorTemperature"
+    ],
+    "severities": [
+      {
+        "level": 0,
+        "name": "Normal"
+      },
+      {
+        "level": 1,
+        "name": "Information"
+      },
+      {
+        "level": 2,
+        "name": "Urgent"
+      },
+      {
+        "level": 3,
+        "name": "Critical"
+      },
+      {
+        "level": 4,
+        "name": "Very Critical"
+      }
+    ],
+    "canEdit": true
+  },
+  "inlineDetector": {
+    "id": 5,
+    "detectorGuid": "d1",
+    "typeDisplayName": "High Limit Detector",
+    "name": "Motor Temp High",
+    "description": "Motor temperature above limit",
+    "severity": 4,
+    "isEnabled": true,
+    "timeBeforeReTrigger": 30,
+    "severities": [
+      {
+        "level": 0,
+        "name": "Normal"
+      },
+      {
+        "level": 1,
+        "name": "Information"
+      },
+      {
+        "level": 2,
+        "name": "Urgent"
+      },
+      {
+        "level": 3,
+        "name": "Critical"
+      },
+      {
+        "level": 4,
+        "name": "Very Critical"
+      }
+    ],
+    "canEdit": true
+  }
+}

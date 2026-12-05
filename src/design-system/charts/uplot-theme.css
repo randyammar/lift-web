@@ -1,0 +1,71 @@
+/* uPlot's DOM parts (legend, selection, cursor) in design-token colours. */
+.ds-timeseries .uplot {
+  font-family: inherit;
+  color: hsl(var(--chart-ink));
+}
+.ds-timeseries .u-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  text-align: left;
+  padding: 2px 8px 0;
+}
+.ds-timeseries .u-legend {
+  font-size: 11px;
+  color: hsl(var(--chart-ink));
+  max-height: 64px;
+  overflow: auto;
+  padding: 2px 4px 0;
+}
+.ds-timeseries .u-legend .u-series th {
+  font-weight: 500;
+}
+.ds-timeseries .u-legend .u-series > * {
+  padding: 1px 4px;
+}
+.ds-timeseries .u-legend .u-marker {
+  border-radius: 3px;
+}
+.ds-timeseries .u-legend .u-off > * {
+  opacity: 0.35;
+}
+.ds-timeseries .u-select {
+  background: hsl(var(--primary) / 0.15);
+  border-left: 1px solid hsl(var(--primary) / 0.6);
+  border-right: 1px solid hsl(var(--primary) / 0.6);
+}
+.ds-timeseries .u-cursor-x,
+.ds-timeseries .u-cursor-y {
+  border-color: hsl(var(--chart-crosshair)) !important;
+}
+.ds-timeseries-tooltip {
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.35;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  white-space: nowrap;
+  left: 0;
+  top: 0;
+}
+.ds-timeseries-tooltip-time {
+  font-weight: 600;
+  margin-bottom: 3px;
+  opacity: 0.8;
+}
+.ds-timeseries-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ds-timeseries-tooltip-row > span:first-child {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.ds-timeseries-tooltip-row > b {
+  margin-left: auto;
+  padding-left: 12px;
+  font-variant-numeric: tabular-nums;
+}

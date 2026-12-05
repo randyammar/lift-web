@@ -1,0 +1,176 @@
+/*
+ * THE colour source of the LIFT web app. Every colour the UI paints — chrome, status, severity, production,
+ * chart series, map overlays — is defined here once, per theme, as an HSL triplet ("H S% L%") so Tailwind can
+ * add alpha (`bg-primary/10`). Components never hard-code colours: CSS uses `hsl(var(--x))` through Tailwind
+ * classes, and canvas code (charts, map) reads the resolved values through lib/tokens.ts, which re-reads them
+ * when the theme or accent changes.
+ *
+ * Base palette = SEC_web (WPF Nybl.VisionAI Dark/Light theme dictionaries), so both web apps look alike.
+ * To re-brand: change the values here (or add an accent block like [data-color-theme="blue"]).
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* ---- Surfaces & text ----------------------------------------------------------------------------- */
+    --background: 0 12% 93%;           /* #F0ECEC */
+    --foreground: 240 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+    --secondary: 0 8% 97%;
+    --secondary-foreground: 240 10% 10%;
+    --muted: 0 8% 96%;
+    --muted-foreground: 240 4% 46%;
+    --border: 260 5% 87%;
+    --input: 260 5% 84%;
+    --overlay: 0 0% 100%;              /* panels floating over the map */
+    --overlay-alpha: 0.88;
+    --scrim: 240 10% 4%;               /* modal backdrops */
+
+    /* ---- Brand --------------------------------------------------------------------------------------- */
+    /* Accent choices (user menu). The active one becomes --primary / --ring; the swatches preview them. */
+    --accent-purple: 261 30% 50%;      /* NyblPurple #7359A5 (default) */
+    --accent-blue: 210 100% 50%;
+    --primary: var(--accent-purple);
+    --primary-foreground: 0 0% 98%;
+    --accent: 261 35% 92%;             /* tinted hover of primary */
+    --accent-foreground: 261 30% 25%;
+    --ring: var(--primary);
+    --brand-2: 189 76% 40%;            /* gradient partner of primary (landing, highlights) */
+    --brand-mid: 262 52% 62%;          /* middle stop of the primary → brand-2 headline gradient */
+
+    /* ---- Feedback ------------------------------------------------------------------------------------ */
+    --success: 142 71% 34%;
+    --danger: 0 72% 50%;
+    --warning: 25 95% 46%;
+    --caution: 41 96% 40%;
+    --info: 200 98% 39%;
+    --neutral: 220 9% 50%;
+    --value-flash: 120 73% 75%;        /* a live value just changed (WPF LightGreen) */
+    --destructive: var(--danger);
+    --destructive-foreground: 0 0% 98%;
+
+    /* ---- Well / pump status (OverlayView legend, GIS markers) ---------------------------------------- */
+    --status-up: var(--success);       /* Pump Up */
+    --status-down: var(--danger);      /* Pump Functionally Down */
+    --status-comm: var(--warning);     /* Communication Down */
+    --status-failed: var(--neutral);   /* Pump Failed */
+
+    /* ---- Alarm severity (Director severity levels) --------------------------------------------------- */
+    --severity-very-critical: var(--danger);
+    --severity-critical: var(--warning);
+    --severity-urgent: var(--caution);
+    --severity-information: var(--info);
+    --severity-none: var(--neutral);
+
+    /* ---- Risk (failure prediction / attack risk markers) --------------------------------------------- */
+    --risk-low: var(--success);
+    --risk-normal: var(--info);
+    --risk-significant: var(--caution);
+    --risk-high: var(--warning);
+    --risk-severe: var(--danger);
+
+    /* ---- Production ---------------------------------------------------------------------------------- */
+    --oil: 28 62% 40%;
+    --water: 199 89% 44%;
+    --gas: 95 55% 36%;
+    --total: 84 70% 32%;
+    --opportunity: 145 63% 32%;
+    --optimum: 225 73% 52%;
+
+    /* ---- Asset hierarchy ----------------------------------------------------------------------------- */
+    --region: 260 45% 52%;
+    --field: 177 60% 36%;
+
+    /* ---- Charts: series palette (Enso AutoColorGenerator order: orange, cyan, gold, pink, purple,
+            yellow, blue, then green), axis ink and grid lines --------------------------------------------- */
+    --chart-1: 25 95% 48%;
+    --chart-2: 189 90% 36%;
+    --chart-3: 42 90% 42%;
+    --chart-4: 330 75% 50%;
+    --chart-5: 262 50% 52%;
+    --chart-6: 50 90% 38%;
+    --chart-7: 217 85% 50%;
+    --chart-8: 145 65% 35%;
+    --chart-ink: 240 6% 30%;
+    --chart-grid: 240 6% 10% / 0.08;
+    --chart-crosshair: 240 6% 40%;
+
+    --radius: 0.5rem;
+    --pattern: 0 0% 0%;
+    --pattern-opacity: 0.04;
+    --font-scale: 1;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --background: 243 32% 13%;         /* #17162B */
+    --foreground: 0 0% 98%;
+    --card: 242 30% 17%;               /* #201F3A */
+    --card-foreground: 0 0% 98%;
+    --popover: 242 30% 17%;
+    --popover-foreground: 0 0% 98%;
+    --secondary: 242 23% 21%;          /* #2A2942 */
+    --secondary-foreground: 0 0% 98%;
+    --muted: 242 23% 21%;
+    --muted-foreground: 244 32% 73%;   /* #A6A3D0 */
+    --border: 242 19% 30%;             /* #3E3D5A */
+    --input: 242 19% 32%;
+    --overlay: 242 30% 15%;
+    --overlay-alpha: 0.86;
+
+    --accent: 261 25% 30%;
+    --accent-foreground: 0 0% 98%;
+    --brand-2: 189 76% 58%;            /* #44CEE6 */
+    --brand-mid: 259 100% 80%;         /* #B699FF */
+
+    --success: 142 69% 50%;
+    --danger: 0 91% 66%;
+    --warning: 28 96% 58%;
+    --caution: 48 96% 55%;
+    --info: 199 89% 60%;
+    --neutral: 240 6% 62%;
+    --value-flash: 142 60% 30%;
+
+    --oil: 30 70% 55%;
+    --water: 199 89% 62%;
+    --gas: 90 60% 50%;
+    --total: 84 65% 48%;
+    --opportunity: 145 60% 48%;
+    --optimum: 225 80% 68%;
+
+    --region: 260 55% 62%;
+    --field: 177 55% 45%;
+
+    --chart-1: 32 100% 58%;
+    --chart-2: 185 85% 55%;
+    --chart-3: 45 95% 55%;
+    --chart-4: 330 85% 68%;
+    --chart-5: 262 65% 72%;
+    --chart-6: 58 90% 60%;
+    --chart-7: 217 91% 66%;
+    --chart-8: 145 60% 55%;
+    --chart-ink: 244 25% 80%;
+    --chart-grid: 0 0% 100% / 0.08;
+    --chart-crosshair: 244 25% 70%;
+
+    --pattern: 0 0% 100%;
+    --pattern-opacity: 0.05;
+  }
+
+  /* Accent: Nybl purple (default) or blue — chosen per user in the user menu (lib/theme.tsx ColorTheme). */
+  [data-color-theme="blue"] {
+    --primary: var(--accent-blue);
+  }
+  [data-color-theme="blue"]:not(.dark) {
+    --accent: 210 90% 92%;
+    --accent-foreground: 210 100% 30%;
+  }
+  .dark[data-color-theme="blue"] {
+    --accent: 210 60% 28%;
+    --accent-foreground: 0 0% 98%;
+  }
+}

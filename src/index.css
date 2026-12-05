@@ -1,0 +1,32 @@
+@import "./design-system/styles/base.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- App-specific rules only; shared styling lives in design-system/styles. ---- */
+
+/* ECharts isn't RTL-aware; keep charts laid out LTR. */
+.echarts-for-react {
+  direction: ltr;
+}
+
+/* MapLibre controls follow the theme. */
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+.maplibregl-ctrl-group {
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border));
+}
+.maplibregl-popup-content {
+  background: hsl(var(--popover)) !important;
+  color: hsl(var(--popover-foreground));
+  border-radius: var(--radius) !important;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+}
